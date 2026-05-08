@@ -25,17 +25,17 @@ This repo covers 12 advisories fixed in the `v16.2.4..v16.2.5` release window:
 | Directory | Advisory | Severity | Focus |
 |---|---|---|---|
 | [`poc/CVE-2026-23870_GHSA-8h8q-6873-q5fj/`](./poc/CVE-2026-23870_GHSA-8h8q-6873-q5fj/) | CVE-2026-23870 / GHSA-8h8q-6873-q5fj | High | React server-action stream DoS |
-| [`poc/GHSA-267c-6grr-h53f/`](./poc/GHSA-267c-6grr-h53f/) | GHSA-267c-6grr-h53f | High | App Router prefetch middleware bypass |
-| [`poc/GHSA-mg66-mrh9-m8jx/`](./poc/GHSA-mg66-mrh9-m8jx/) | GHSA-mg66-mrh9-m8jx | High | `next-resume` connection exhaustion |
+| [`poc/CVE-2026-44575_GHSA-267c-6grr-h53f/`](./poc/CVE-2026-44575_GHSA-267c-6grr-h53f/) | CVE-2026-44575 / GHSA-267c-6grr-h53f | High | App Router prefetch middleware bypass |
+| [`poc/CVE-2026-44579_GHSA-mg66-mrh9-m8jx/`](./poc/CVE-2026-44579_GHSA-mg66-mrh9-m8jx/) | CVE-2026-44579 / GHSA-mg66-mrh9-m8jx | High | `next-resume` connection exhaustion |
 | [`poc/CVE-2026-44574_GHSA-492v-c6pp-mqqv/`](./poc/CVE-2026-44574_GHSA-492v-c6pp-mqqv/) | CVE-2026-44574 / GHSA-492v-c6pp-mqqv | High | Dynamic-route and middleware mismatch |
 | [`poc/CVE-2026-44578_GHSA-c4j6-fc7j-m34r/`](./poc/CVE-2026-44578_GHSA-c4j6-fc7j-m34r/) | CVE-2026-44578 / GHSA-c4j6-fc7j-m34r | High | WebSocket upgrade SSRF, self-hosted only |
 | [`poc/CVE-2026-44573_GHSA-36qx-fr4f-26g5/`](./poc/CVE-2026-44573_GHSA-36qx-fr4f-26g5/) | CVE-2026-44573 / GHSA-36qx-fr4f-26g5 | High | Pages Router i18n data-route bypass |
 | [`poc/CVE-2026-44581_GHSA-ffhc-5mcf-pf4q/`](./poc/CVE-2026-44581_GHSA-ffhc-5mcf-pf4q/) | CVE-2026-44581 / GHSA-ffhc-5mcf-pf4q | Moderate | CSP nonce parsing edge case |
-| [`poc/GHSA-gx5p-jg67-6x7h/`](./poc/GHSA-gx5p-jg67-6x7h/) | GHSA-gx5p-jg67-6x7h | Moderate | `next/script` `beforeInteractive` XSS |
-| [`poc/GHSA-h64f-5h5j-jqjh/`](./poc/GHSA-h64f-5h5j-jqjh/) | GHSA-h64f-5h5j-jqjh | Moderate | Image optimizer decompression bomb, self-hosted only |
-| [`poc/GHSA-wfc6-r584-vfw7/`](./poc/GHSA-wfc6-r584-vfw7/) | GHSA-wfc6-r584-vfw7 | Moderate | RSC and HTML cache confusion |
+| [`poc/CVE-2026-44580_GHSA-gx5p-jg67-6x7h/`](./poc/CVE-2026-44580_GHSA-gx5p-jg67-6x7h/) | CVE-2026-44580 / GHSA-gx5p-jg67-6x7h | Moderate | `next/script` `beforeInteractive` XSS |
+| [`poc/CVE-2026-44577_GHSA-h64f-5h5j-jqjh/`](./poc/CVE-2026-44577_GHSA-h64f-5h5j-jqjh/) | CVE-2026-44577 / GHSA-h64f-5h5j-jqjh | Moderate | Image optimizer decompression bomb, self-hosted only |
+| [`poc/CVE-2026-44576_GHSA-wfc6-r584-vfw7/`](./poc/CVE-2026-44576_GHSA-wfc6-r584-vfw7/) | CVE-2026-44576 / GHSA-wfc6-r584-vfw7 | Moderate | RSC and HTML cache confusion |
 | [`poc/CVE-2026-44582_GHSA-vfv6-92ff-j949/`](./poc/CVE-2026-44582_GHSA-vfv6-92ff-j949/) | CVE-2026-44582 / GHSA-vfv6-92ff-j949 | Low | Weak `_rsc` cache-busting hash |
-| [`poc/GHSA-3g8h-86w9-wvmq/`](./poc/GHSA-3g8h-86w9-wvmq/) | GHSA-3g8h-86w9-wvmq | Low | `x-nextjs-data` redirect cache poisoning |
+| [`poc/CVE-2026-44572_GHSA-3g8h-86w9-wvmq/`](./poc/CVE-2026-44572_GHSA-3g8h-86w9-wvmq/) | CVE-2026-44572 / GHSA-3g8h-86w9-wvmq | Low | `x-nextjs-data` redirect cache poisoning |
 
 The detailed severity, CVSS, CWE mapping, and hosting applicability live in [`poc/README.md`](./poc/README.md).
 

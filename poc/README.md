@@ -17,9 +17,9 @@ Severity breakdown (per GitHub Advisory Database / Vercel Security):
 
 | Severity | Count | Advisories |
 |---|---|---|
-| **High** | 6 | `GHSA-8h8q-6873-q5fj` (CVE-2026-23870), `GHSA-267c-6grr-h53f`, `GHSA-mg66-mrh9-m8jx`, `GHSA-492v-c6pp-mqqv` (CVE-2026-44574), `GHSA-c4j6-fc7j-m34r` (CVE-2026-44578), `GHSA-36qx-fr4f-26g5` (CVE-2026-44573) |
-| **Moderate** | 4 | `GHSA-ffhc-5mcf-pf4q` (CVE-2026-44581), `GHSA-gx5p-jg67-6x7h`, `GHSA-h64f-5h5j-jqjh`, `GHSA-wfc6-r584-vfw7` |
-| **Low** | 2 | `GHSA-vfv6-92ff-j949` (CVE-2026-44582), `GHSA-3g8h-86w9-wvmq` |
+| **High** | 6 | `GHSA-8h8q-6873-q5fj` (CVE-2026-23870), `GHSA-267c-6grr-h53f` (CVE-2026-44575), `GHSA-mg66-mrh9-m8jx` (CVE-2026-44579), `GHSA-492v-c6pp-mqqv` (CVE-2026-44574), `GHSA-c4j6-fc7j-m34r` (CVE-2026-44578), `GHSA-36qx-fr4f-26g5` (CVE-2026-44573) |
+| **Moderate** | 4 | `GHSA-ffhc-5mcf-pf4q` (CVE-2026-44581), `GHSA-gx5p-jg67-6x7h` (CVE-2026-44580), `GHSA-h64f-5h5j-jqjh` (CVE-2026-44577), `GHSA-wfc6-r584-vfw7` (CVE-2026-44576) |
+| **Low** | 2 | `GHSA-vfv6-92ff-j949` (CVE-2026-44582), `GHSA-3g8h-86w9-wvmq` (CVE-2026-44572) |
 
 Two of the twelve only impact **self-hosted** Next.js deployments (`GHSA-c4j6-fc7j-m34r`, `GHSA-h64f-5h5j-jqjh`); the rest are exploitable on every distribution including Vercel-hosted apps.
 
@@ -32,17 +32,17 @@ The dominant attack-surface is the **request-routing layer** — middleware (4 C
 | # | Directory | CVE | GHSA | Sev | CVSS | CWE | Component | Patch SHA | Affected | One-line PoC primitive |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | [`CVE-2026-23870_GHSA-8h8q-6873-q5fj/`](./CVE-2026-23870_GHSA-8h8q-6873-q5fj/) | CVE-2026-23870 | GHSA-8h8q-6873-q5fj | High | 7.5 | CWE-400 | RSC / React (upstream) | *(react bump)* | All v16.x | Repeated `text/x-component` POSTs with crafted action-id chunks lock the React server-action stream |
-| 2 | [`GHSA-267c-6grr-h53f/`](./GHSA-267c-6grr-h53f/) | — | GHSA-267c-6grr-h53f | High | 7.5 | CWE-841 | App Router prefetch | `d166096c39` | v16.0.0–v16.2.4 | `Next-Router-Prefetch: 1` + segment header bypasses middleware on protected routes |
-| 3 | [`GHSA-mg66-mrh9-m8jx/`](./GHSA-mg66-mrh9-m8jx/) | — | GHSA-mg66-mrh9-m8jx | High | 7.5 | CWE-770 | Next-Resume (PPR) | `9d50c0b719` | v16.0.0–v16.2.4 | Open many `/_next/postponed/resume/<key>` connections that never complete; exhausts pool |
+| 2 | [`CVE-2026-44575_GHSA-267c-6grr-h53f/`](./CVE-2026-44575_GHSA-267c-6grr-h53f/) | CVE-2026-44575 | GHSA-267c-6grr-h53f | High | 7.5 | CWE-841 | App Router prefetch | `d166096c39` | v16.0.0–v16.2.4 | `Next-Router-Prefetch: 1` + segment header bypasses middleware on protected routes |
+| 3 | [`CVE-2026-44579_GHSA-mg66-mrh9-m8jx/`](./CVE-2026-44579_GHSA-mg66-mrh9-m8jx/) | CVE-2026-44579 | GHSA-mg66-mrh9-m8jx | High | 7.5 | CWE-770 | Next-Resume (PPR) | `9d50c0b719` | v16.0.0–v16.2.4 | Open many `/_next/postponed/resume/<key>` connections that never complete; exhausts pool |
 | 4 | [`CVE-2026-44574_GHSA-492v-c6pp-mqqv/`](./CVE-2026-44574_GHSA-492v-c6pp-mqqv/) | CVE-2026-44574 | GHSA-492v-c6pp-mqqv | High | 8.1 | CWE-863 | Dynamic-route params + Middleware | `f1c11203d5` | v16.0.0–v16.2.4 | Encoded slash in `[id]` segment causes middleware regex mismatch but data-fetcher accepts |
 | 5 | [`CVE-2026-44578_GHSA-c4j6-fc7j-m34r/`](./CVE-2026-44578_GHSA-c4j6-fc7j-m34r/) | CVE-2026-44578 | GHSA-c4j6-fc7j-m34r | High | 8.6 | CWE-918 | WebSocket upgrade proxy | `5b194ee2d4` | self-hosted v16.0.0–v16.2.4 | `Upgrade: websocket` to `/_next/...` lets attacker request internal hosts via dev-server upgrade path |
 | 6 | [`CVE-2026-44573_GHSA-36qx-fr4f-26g5/`](./CVE-2026-44573_GHSA-36qx-fr4f-26g5/) | CVE-2026-44573 | GHSA-36qx-fr4f-26g5 | High | 7.5 | CWE-863 | Pages Router i18n data-route | `6fd09bf8ab` | Pages Router v16.x | `/_next/data/<buildId>/<locale>/protected.json` skips middleware that only matches non-data path |
 | 7 | [`CVE-2026-44581_GHSA-ffhc-5mcf-pf4q/`](./CVE-2026-44581_GHSA-ffhc-5mcf-pf4q/) | CVE-2026-44581 | GHSA-ffhc-5mcf-pf4q | Moderate | 4.7 | CWE-79 | App Router CSP nonce | `b4c6705c70` | App Router with custom CSP middleware | TAB (`\t`) separator in `Content-Security-Policy` makes nonce extractor return empty → strict-dynamic CSP becomes permissive |
-| 8 | [`GHSA-gx5p-jg67-6x7h/`](./GHSA-gx5p-jg67-6x7h/) | — | GHSA-gx5p-jg67-6x7h | Moderate | 6.1 | CWE-79 | `next/script` `beforeInteractive` | `66f6017f15` + `ed41d1d454` | App Router v16.0.0–v16.2.4 | User-controlled `src=` on `beforeInteractive` Script with `dangerouslyAllowSVG` produces JS injection at document head |
-| 9 | [`GHSA-h64f-5h5j-jqjh/`](./GHSA-h64f-5h5j-jqjh/) | — | GHSA-h64f-5h5j-jqjh | Moderate | 5.9 | CWE-400 | `next/image` optimizer | *(squashed)* | self-hosted v16.0.0–v16.2.4 | Decompression-bomb PNG via `/_next/image?url=` causes sharp to allocate >GB heap → OOM |
-| 10 | [`GHSA-wfc6-r584-vfw7/`](./GHSA-wfc6-r584-vfw7/) | — | GHSA-wfc6-r584-vfw7 | Moderate | 5.4 | CWE-444 | RSC HTML fallback cache | `af0e96ba23` + `0dd94836a8` | App Router v16.x | First request with `RSC: 1` and `Accept: text/html` poisons HTML cache key with RSC payload |
+| 8 | [`CVE-2026-44580_GHSA-gx5p-jg67-6x7h/`](./CVE-2026-44580_GHSA-gx5p-jg67-6x7h/) | CVE-2026-44580 | GHSA-gx5p-jg67-6x7h | Moderate | 6.1 | CWE-79 | `next/script` `beforeInteractive` | `66f6017f15` + `ed41d1d454` | App Router v16.0.0–v16.2.4 | User-controlled `src=` on `beforeInteractive` Script with `dangerouslyAllowSVG` produces JS injection at document head |
+| 9 | [`CVE-2026-44577_GHSA-h64f-5h5j-jqjh/`](./CVE-2026-44577_GHSA-h64f-5h5j-jqjh/) | CVE-2026-44577 | GHSA-h64f-5h5j-jqjh | Moderate | 5.9 | CWE-400 | `next/image` optimizer | *(squashed)* | self-hosted v16.0.0–v16.2.4 | Decompression-bomb PNG via `/_next/image?url=` causes sharp to allocate >GB heap → OOM |
+| 10 | [`CVE-2026-44576_GHSA-wfc6-r584-vfw7/`](./CVE-2026-44576_GHSA-wfc6-r584-vfw7/) | CVE-2026-44576 | GHSA-wfc6-r584-vfw7 | Moderate | 5.4 | CWE-444 | RSC HTML fallback cache | `af0e96ba23` + `0dd94836a8` | App Router v16.x | First request with `RSC: 1` and `Accept: text/html` poisons HTML cache key with RSC payload |
 | 11 | [`CVE-2026-44582_GHSA-vfv6-92ff-j949/`](./CVE-2026-44582_GHSA-vfv6-92ff-j949/) | CVE-2026-44582 | GHSA-vfv6-92ff-j949 | Low | 3.7 | CWE-328 | `_rsc` query param hash | `688ed31e21` | App Router v16.x | Truncated 32-bit FNV `_rsc` token has practical collisions → cache-key confusion |
-| 12 | [`GHSA-3g8h-86w9-wvmq/`](./GHSA-3g8h-86w9-wvmq/) | — | GHSA-3g8h-86w9-wvmq | Low | 3.7 | CWE-444 | `x-nextjs-data` redirect | `15341fdf49` | Pages Router v16.x | `x-nextjs-data: 1` + redirect response cached against the *non-data* URL → cache poisoning of the HTML page |
+| 12 | [`CVE-2026-44572_GHSA-3g8h-86w9-wvmq/`](./CVE-2026-44572_GHSA-3g8h-86w9-wvmq/) | CVE-2026-44572 | GHSA-3g8h-86w9-wvmq | Low | 3.7 | CWE-444 | `x-nextjs-data` redirect | `15341fdf49` | Pages Router v16.x | `x-nextjs-data: 1` + redirect response cached against the *non-data* URL → cache poisoning of the HTML page |
 
 CVSS scores are reproduced from the original advisories. CWE classifications are the analyst's mapping.
 
