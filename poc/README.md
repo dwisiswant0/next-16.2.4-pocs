@@ -57,12 +57,15 @@ Every PoC directory ships with the same shape:
 ```
 <DIR>/
 ├── README.md             # what / why / how
+├── <CVE-ID>.yaml            # nuclei template for this advisory
 ├── vulnerable-code.md    # exact pre-patch source excerpts
 ├── patch.diff            # upstream fix (optional, embedded inline)
 ├── vulnerable-app/       # minimal Next.js (or stub) target
 ├── exploit.py            # raw exploit primitive
 └── exploit.sh            # one-shot launcher (TARGET=<url>)
 ```
+
+Each advisory README now includes a `Nuclei Template` section pointing to its matching `<CVE-ID>.yaml` file.
 
 Run a single PoC against a running harness:
 
